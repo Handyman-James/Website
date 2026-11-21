@@ -47,6 +47,10 @@ services:
       - type: redirect
         source: /reply/:code
         destination: https://frontend-bq90.onrender.com/?respond=:code
+      # A report of work needed (2.47), texted and emailed as /report/<code>.
+      - type: redirect
+        source: /report/:code
+        destination: https://frontend-bq90.onrender.com/?report=:code
       # Property Care: joining online, and each member's own page (their agreement,
       # what they pay and when, and cancelling). The member's code is their link's
       # secret, carried across unchanged like the others.
