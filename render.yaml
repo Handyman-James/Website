@@ -51,6 +51,12 @@ services:
       - type: redirect
         source: /report/:code
         destination: https://frontend-bq90.onrender.com/?report=:code
+      # A paid invoice's receipt as a PDF (2.49), texted as /receipt/<code> - the
+      # invoice's own code. A text can't carry the PDF an email does, so this opens it:
+      # straight to the server, which builds the same PDF the email attaches.
+      - type: redirect
+        source: /receipt/:code
+        destination: https://handyman-s4l1.onrender.com/api/public/receipt/:code
       # Property Care: joining online, and each member's own page (their agreement,
       # what they pay and when, and cancelling). The member's code is their link's
       # secret, carried across unchanged like the others.
