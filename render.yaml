@@ -90,9 +90,33 @@ services:
       - type: redirect
         source: /home
         destination: /
+      # Snow clearance is no longer advertised (1 December 2026). Its pages are gone; anyone
+      # arriving at one from a search result or a bookmark lands on the nearest page that
+      # is still here.
       - type: redirect
         source: /snow-clearance
-        destination: /snow-removal.html
+        destination: /services.html
+      - type: redirect
+        source: /snow-removal.html
+        destination: /services.html
+      - type: redirect
+        source: /snow-register.html
+        destination: /services.html
+      - type: redirect
+        source: /snow-removal-newton.html
+        destination: /handyman-work-newton.html
+      - type: redirect
+        source: /snow-removal-lexington.html
+        destination: /handyman-work-lexington.html
+      - type: redirect
+        source: /snow-removal-arlington.html
+        destination: /handyman-work-arlington.html
+      - type: redirect
+        source: /snow-removal-belmont.html
+        destination: /handyman-work-belmont.html
+      - type: redirect
+        source: /snow-removal-waltham.html
+        destination: /handyman-work-waltham.html
       - type: redirect
         source: /property-management
         destination: /property-management.html

@@ -8,9 +8,7 @@ Plain HTML and CSS. No build tools, no frameworks, no external dependencies. Eve
 - `index.html` — home page, with LocalBusiness schema
 - `services.html` — services hub
 - `property-management.html` — Property Care ($59/month per property) and Home Watch (add-on for owners who are away, quoted per home), with sign-up form
-- `snow-register.html` — 2026–2027 snow clearance register, with sign-up form
 - `handyman-work.html` — general handyman work
-- `snow-removal.html` — snow clearance & deicing
 - `locations.html` — service areas, with the area map
 - `about.html`, `faq.html`, `contact.html`
 
@@ -20,7 +18,6 @@ For Newton, Lexington, Arlington, Belmont and Waltham:
 
 - `handyman-work-<town>.html`
 - `property-management-<town>.html` — Property Care in that town; carries its own sign-up form, with the Home Watch tick-box
-- `snow-removal-<town>.html` — links to the shared `snow-register.html` form
 
 Each is a normal static file with its own copy, meta tags and `Service` schema.
 They are linked from the town names on `locations.html`, and cross-link to each
@@ -30,9 +27,6 @@ regenerate. The script is not needed to serve the site.
 
 The property-management town pages each post with a `town` field and a
 `_subject` naming the town, so enquiries tell you which page produced them.
-The snow town pages deliberately do *not* carry their own copy of the register
-form: that form changes every season, and five extra copies is five chances to
-miss one.
 
 **Assets**
 - `style.css` — all styling, shared by every page
@@ -65,12 +59,11 @@ Three pages have working forms, all posting to the backend's public enquiry endp
 
 - `contact.html`
 - `property-management.html`
-- `snow-register.html`
 
 Each carries three hidden fields:
 
 - `_subject` — labels the message by which page it came from (contact enquiry,
-  property management sign-up, or snow register request)
+  or property management sign-up)
 - `_redirect` — sends the visitor to `thank-you.html` after a successful submit
 - `_gotcha` — a hidden honeypot field; bots fill it in, real people don't
 
@@ -97,8 +90,6 @@ a file opened locally.
 
 ---
 
-## Seasonal maintenance
+## Snow clearance
 
-**After 15 November 2026:** remove the red snow register banner from every page. Search for `season-banner` — it's one `<div>` at the top of each HTML file, directly above `<header class="site-header">`. This now covers 26 files, not 11. The `deadline-flag` paragraph near the top of each `snow-removal-<town>.html` needs the same treatment.
-
-**Each new snow season:** update the dates in `snow-register.html` (title, banner, deadline text, and the `availabilityEnds` date in the schema block).
+Snow clearance is no longer advertised on the site (1 December 2026). The snow pages (`snow-removal.html`, `snow-removal-<town>.html`, `snow-register.html`), the red register banner, the Snow Register menu link, and the snow sections, cards, FAQ answers and testimonial were taken out. `render.yaml` sends the old snow addresses on: a town's to its handyman page, the rest to `services.html`. The privacy notice and the texting terms still mention the snow register, because clients registered through it and their details and consent are still held. `images/snow-clearing.jpg` and `images/cleared-driveway.jpg` are no longer shown on any page.
