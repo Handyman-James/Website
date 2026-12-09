@@ -57,6 +57,11 @@ services:
       - type: redirect
         source: /receipt/:code
         destination: https://handyman-s4l1.onrender.com/api/public/receipt/:code
+      # The Property Care leaflet (2.62), linked from the sign-up text: the same PDF for
+      # everyone, built by the server with today's prices, so it never goes out of date.
+      - type: redirect
+        source: /property-care.pdf
+        destination: https://handyman-s4l1.onrender.com/api/public/care/leaflet
       # Property Care: joining online, and each member's own page (their agreement,
       # what they pay and when, and cancelling). The member's code is their link's
       # secret, carried across unchanged like the others.
