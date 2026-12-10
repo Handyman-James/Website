@@ -62,6 +62,10 @@ services:
       - type: redirect
         source: /property-care.pdf
         destination: https://handyman-s4l1.onrender.com/api/public/care/leaflet
+      # And the Home Watch leaflet (2.63), linked from the Home Watch booking text.
+      - type: redirect
+        source: /home-watch.pdf
+        destination: https://handyman-s4l1.onrender.com/api/public/care/home-watch-leaflet
       # Property Care: joining online, and each member's own page (their agreement,
       # what they pay and when, and cancelling). The member's code is their link's
       # secret, carried across unchanged like the others.
